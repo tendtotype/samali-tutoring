@@ -30,19 +30,21 @@ Open `index.html` in a browser. That's it.
 
 ## Deploy to GitHub Pages
 
-1. Create the repository (name suggestion: `samali-tutoring`), public.
-2. From this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial site"
-   git branch -M main
-   git remote add origin https://github.com/<user>/samali-tutoring.git
-   git push -u origin main
-   ```
-3. Repository **Settings → Pages → Source: Deploy from a branch → main / (root)**.
-4. Wait for the green check, then **verify the live URL** — `https://<user>.github.io/samali-tutoring/`
-   — not the local file. A successful push is not a successful deploy.
+**Live site:** https://tendtotype.github.io/samali-tutoring/
+**Repo:** https://github.com/tendtotype/samali-tutoring (public, branch `main`, Pages from root)
+
+Pages is already configured — deploying is just a push:
+
+```bash
+git add -A && git commit -m "<what changed>" && git push
+```
+
+Then wait for the Pages build and **verify the live URL**, not the local file:
+
+```bash
+gh api repos/tendtotype/samali-tutoring/pages/builds/latest --jq .status   # want: built
+curl -s https://tendtotype.github.io/samali-tutoring/ | grep -c "<the new string>"
+```
 
 Custom domain later: add a `CNAME` file containing the domain, then point a CNAME DNS record at
 `<user>.github.io`.
