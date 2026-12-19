@@ -17,7 +17,7 @@ site/
 |---|---|---|
 | `https://cal.com/samali-bosa/consult` | `index.html`, `#book` section | The real Cal.com event link (20-minute consult, Google Meet auto-created) |
 | `https://formspree.io/f/REPLACE_ME` | `index.html`, `#contact` form | A Formspree form endpoint (free tier) |
-| Pricing: $95 / $850 / $80 | `#pricing` | Confirm or change — these are proposals, not her numbers |
+| Pricing | — | Deliberately **not published**. Fees are given on the free consult; the FAQ says so |
 | No testimonials yet | — | Deliberately absent. Add real ones only, with permission and a name/initials |
 
 **Contact details:** her CV lists a personal mobile and a Fuse Consulting email. Neither is
