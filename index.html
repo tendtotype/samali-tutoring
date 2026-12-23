@@ -20,6 +20,7 @@
   "name": "Samali Bosa — Academic &amp; Research Coaching",
   "description": "Coaching and supervision support for MBA and postgraduate research: Capstone projects, dissertations, research methods and results-based monitoring and evaluation.",
   "areaServed": "Worldwide",
+  "email": "hello@samalibosacoaching.com",
   "availableLanguage": ["en"],
   "founder": {
     "@type": "Person",
@@ -322,7 +323,7 @@
            contact form so the primary CTA never lands on a 404. -->
       <a class="btn btn-lg" href="#contact">Request a free 20-minute consult</a>
 
-      <p class="note">Use the form below and I&#39;ll come back with times. Sessions run on Google Meet.</p>
+      <p class="note">Use the form below, or email <a href="mailto:hello@samalibosacoaching.com">hello@samalibosacoaching.com</a> — I'll come back with times. Sessions run on Google Meet.</p>
     </div>
   </section>
 
@@ -331,14 +332,21 @@
       <h2>Or send a message</h2>
       <p class="section-lede">If you'd rather write first, use the form. Include your programme, your deadline, and where you're stuck.</p>
 
-      <!-- CONTACT: point this at a Formspree endpoint (free tier) once the account exists. -->
-      <form class="contact-form" action="https://formspree.io/f/REPLACE_ME" method="POST">
-        <label>Name <input type="text" name="name" required></label>
-        <label>Email <input type="email" name="email" required></label>
+      <!-- CONTACT: FormSubmit delivers to hello@samalibosacoaching.com.
+           The naked address is replaced by a random alias once the mailbox confirms the form
+           (FormSubmit emails it on first submission) — swap the action then. -->
+      <form class="contact-form" action="https://formsubmit.co/hello@samalibosacoaching.com" method="POST">
+        <label>Name <input type="text" name="name" required autocomplete="name"></label>
+        <label>Email <input type="email" name="email" required autocomplete="email"></label>
         <label>Programme and deadline <input type="text" name="programme" placeholder="e.g. MBA, Capstone due 30 March"></label>
         <label>What's blocking you? <textarea name="message" rows="5" required></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <input type="hidden" name="_subject" value="New coaching enquiry — samalibosacoaching.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://samalibosacoaching.com/thanks.html">
         <button class="btn" type="submit">Send</button>
-        <p class="note small">Your details are used only to reply to this enquiry.</p>
+        <p class="note small">Your details are used only to reply to this enquiry. Or email
+        <a href="mailto:hello@samalibosacoaching.com">hello@samalibosacoaching.com</a> directly.</p>
       </form>
     </div>
   </section>
@@ -348,7 +356,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>&copy; <span id="year">2026</span> Samali Bosa — Academic &amp; Research Coaching. Johannesburg, South Africa.</p>
-    <p class="small">A real person reads every enquiry. Coaching and feedback on your own work &mdash; never AI, never a writing service.</p>
+    <p class="small"><a href="mailto:hello@samalibosacoaching.com">hello@samalibosacoaching.com</a> &middot; A real person reads every enquiry. Coaching and feedback on your own work &mdash; never AI, never a writing service.</p>
   </div>
 </footer>
 

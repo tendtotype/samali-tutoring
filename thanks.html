@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message sent — Samali Bosa</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SB</span>
+      <span class="brand-text">Samali Bosa<em>Academic &amp; Research Coaching</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+    <nav class="nav" id="primary-nav">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#how">How it works</a>
+      <a href="guides/">Guides</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn btn-small" href="index.html#book">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="section">
+    <div class="wrap narrow center">
+      <h1>Thank you — your message is with me.</h1>
+      <p class="section-lede">I read every enquiry myself, usually within one working day.
+      You'll get a reply from hello@samalibosacoaching.com, so do check your spam folder if it doesn't appear.</p>
+      <p style="margin-bottom:2rem">If it's urgent, reply to that address directly — it reaches the same place.</p>
+      <p><a class="btn" href="index.html">Back to the site</a></p>
+      <p style="margin-top:2.5rem"><a class="read-more" href="guides/">Meanwhile, read a guide →</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; <span id="year">2026</span> Samali Bosa — Academic &amp; Research Coaching. Johannesburg, South Africa.</p>
+    <p class="small">A real person reads every enquiry. Coaching and feedback on your own work &mdash; never AI, never a writing service.</p>
+  </div>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var btn = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('primary-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+})();
+</script>
+</body>
+</html>
