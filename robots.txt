@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tendtotype.github.io/samali-tutoring/sitemap.xml
+Sitemap: https://samalibosacoaching.com/sitemap.xml
