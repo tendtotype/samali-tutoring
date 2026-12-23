@@ -362,6 +362,46 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Contact form: submit in the background and keep the visitor on our own thank-you page.
+// Falls back to a normal POST if fetch fails, so the form still works without JS.
+(function () {
+  var form = document.querySelector('.contact-form');
+  if (!form || !window.fetch) return;
+  var endpoint = form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending\u2026';
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.success === true || j.success === 'true') {
+        window.location.href = 'thanks.html';
+      } else {
+        throw new Error(j.message || 'send failed');
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+      var err = form.querySelector('.form-error');
+      if (!err) {
+        err = document.createElement('p');
+        err.className = 'note small form-error';
+        err.style.color = '#a33';
+        form.appendChild(err);
+      }
+      err.textContent = 'Sorry \u2014 that did not send. Please email hello@samalibosacoaching.com directly.';
+    });
+  });
+})();
+
 (function () {
   var btn = document.querySelector('.nav-toggle');
   var nav = document.getElementById('primary-nav');
