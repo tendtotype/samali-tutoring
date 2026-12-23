@@ -244,3 +244,9 @@ details p { margin: 0.8rem 0 0; color: #3a4640; font-size: 0.96rem; }
   .article { padding: 1.5rem 0; }
   .cta-box { padding: 1.5rem; }
 }
+
+.trust-line { display: inline-flex; align-items: center; gap: 0.55rem;
+  background: var(--cream-dark); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.5rem 1.1rem; font-size: 0.92rem; color: var(--forest-deep); margin: 0 0 1.6rem; }
+.trust-line .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--brass); flex: none; }
+@media (max-width: 640px) { .trust-line { font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: 8px; } }
