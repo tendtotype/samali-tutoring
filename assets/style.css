@@ -250,3 +250,37 @@ details p { margin: 0.8rem 0 0; color: #3a4640; font-size: 0.96rem; }
   padding: 0.5rem 1.1rem; font-size: 0.92rem; color: var(--forest-deep); margin: 0 0 1.6rem; }
 .trust-line .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--brass); flex: none; }
 @media (max-width: 640px) { .trust-line { font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: 8px; } }
+
+/* ---- Mobile navigation (below 900px the header links become a panel) ---- */
+.nav-toggle { display: none; }
+.site-header { position: sticky; }
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-flex; align-items: center;
+    background: transparent; border: 1px solid var(--line); border-radius: 3px;
+    padding: 0.6rem 1rem; font-family: inherit; font-size: 0.92rem; font-weight: 600;
+    color: var(--forest-deep); cursor: pointer;
+  }
+  .nav-toggle:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .site-header .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--cream); border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 10px 24px rgba(20, 42, 35, 0.10);
+    padding: 0.25rem 1.5rem 1.1rem; z-index: 60;
+  }
+  .site-header .nav.open { display: flex; }
+  .site-header .nav a {
+    display: block !important; padding: 0.85rem 0; color: var(--forest-deep);
+    border-bottom: 1px solid var(--line); font-size: 1rem;
+  }
+  .site-header .nav a:last-of-type { border-bottom: 0; }
+  .site-header .nav .btn {
+    margin: 0.9rem 0 0; text-align: center; border-bottom: 0; color: var(--cream) !important;
+  }
+}
+@media (max-width: 520px) {
+  .brand-text em { display: none; }
+  .header-inner { gap: 0.75rem; }
+}

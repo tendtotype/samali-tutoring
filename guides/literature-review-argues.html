@@ -21,7 +21,8 @@
       <span class="brand-mark">SB</span>
       <span class="brand-text">Samali Bosa<em>Academic &amp; Research Coaching</em></span>
     </a>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">Menu</button>
+    <nav class="nav" id="primary-nav">
       <a href="../index.html#services">Services</a>
       <a href="../index.html#how">How it works</a>
       <a href="index.html">Guides</a>
@@ -128,6 +129,25 @@ cannot become a claim, that section is summary and needs to be folded into one t
     <p class="small">Coaching and feedback on your own work. Not a writing service.</p>
   </div>
 </footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var btn = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('primary-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    }
+  });
+})();
+</script>
 </body>
 </html>
