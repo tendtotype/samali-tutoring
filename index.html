@@ -332,10 +332,10 @@
       <h2>Or send a message</h2>
       <p class="section-lede">If you'd rather write first, use the form. Include your programme, your deadline, and where you're stuck.</p>
 
-      <!-- CONTACT: FormSubmit delivers to hello@samalibosacoaching.com.
-           The naked address is replaced by a random alias once the mailbox confirms the form
-           (FormSubmit emails it on first submission) — swap the action then. -->
-      <form class="contact-form" action="https://formsubmit.co/hello@samalibosacoaching.com" method="POST">
+      <!-- CONTACT: FormSubmit alias — resolves to hello@samalibosacoaching.com without exposing
+           the address in the page source. The submit script derives its AJAX endpoint from this
+           action attribute, so this is the only place the endpoint needs changing. -->
+      <form class="contact-form" action="https://formsubmit.co/d7890542f42205a80c014a4dbe2d888c" method="POST">
         <label>Name <input type="text" name="name" required autocomplete="name"></label>
         <label>Email <input type="email" name="email" required autocomplete="email"></label>
         <label>Programme and deadline <input type="text" name="programme" placeholder="e.g. MBA, Capstone due 30 March"></label>
